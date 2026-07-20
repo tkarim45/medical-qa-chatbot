@@ -1,7 +1,7 @@
-# Medical Q&A Chatbot — QLoRA fine-tuning of Mistral-7B
+# Medical Q&A Chatbot: QLoRA fine-tuning of Mistral-7B
 
 > ⚠️ **SAFETY / MEDICAL DISCLAIMER**
-> **Educational/demo only — not medical advice, not a substitute for a licensed clinician.**
+> **Educational/demo only, not medical advice, not a substitute for a licensed clinician.**
 > This project fine-tunes a small model on a tiny dataset and can produce confidently wrong,
 > incomplete, or unsafe answers. Do **not** use it for diagnosis, treatment, dosing, or any
 > real clinical decision. In an emergency, contact your local emergency services.
@@ -15,10 +15,10 @@ with a **Streamlit** chat UI.
 ## Problem
 
 Patients ask free-text health questions; we want a model that responds in a concise,
-doctor-style register grounded in a curated set of doctor/patient exchanges — while being
+doctor-style register grounded in a curated set of doctor/patient exchanges, while being
 honest that it is a demo, not a clinician.
 
-## Approach — QLoRA on Mistral-7B
+## Approach: QLoRA on Mistral-7B
 
 - **Base model:** `Mistral-7B-Instruct` loaded in **4-bit** with bitsandbytes
   (`nf4` quant type, double quantization, **bfloat16** compute dtype).
@@ -34,10 +34,10 @@ so a 7B model fine-tunes on a single ~16 GB GPU.
 
 ## Dataset
 
-`data/medical_dataset.json` — **329** ChatDoctor-style `{instruction, input, output}`
+`data/medical_dataset.json`, **329** ChatDoctor-style `{instruction, input, output}`
 doctor/patient pairs. The last 29 records are held out for eval (300 train / 29 val).
 
-> **Honest note:** 329 examples is *tiny* — this is a teaching/demo dataset. Expect the
+> **Honest note:** 329 examples is *tiny*, this is a teaching/demo dataset. Expect the
 > adapter to nudge tone/format more than to add reliable medical knowledge.
 
 ## Architecture (text diagram)
@@ -78,7 +78,7 @@ cp .env.example .env                      # then put your HF_TOKEN in .env
 
 `Mistral-7B-Instruct` is a **gated** model: accept the license on its Hugging Face page and
 create a read token at https://huggingface.co/settings/tokens. The token is read from the
-`HF_TOKEN` environment variable — it is **never** hardcoded.
+`HF_TOKEN` environment variable, it is **never** hardcoded.
 
 ## How to train (requires a GPU)
 
@@ -119,10 +119,10 @@ streamlit run app/ui.py
 
 - **Not a medical device.** Outputs may be wrong, outdated, biased, or unsafe.
 - **Tiny dataset (329 pairs)** → limited coverage; the adapter mostly shapes tone/format.
-- **No grounding / no citations** — answers are generated, not retrieved from verified sources.
+- **No grounding / no citations**, answers are generated, not retrieved from verified sources.
 - **No PII / safety filtering** on inputs or outputs beyond the disclaimer prefix/suffix.
 - The safety disclaimer is injected as a system-prompt prefix, appended to every answer, and
-  shown as a UI banner — but it does **not** make the model safe for real use.
+  shown as a UI banner, but it does **not** make the model safe for real use.
 
 ## Repository layout
 
