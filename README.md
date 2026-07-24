@@ -12,6 +12,13 @@ with a **Streamlit** chat UI.
 
 ---
 
+
+## Architecture
+
+![architecture](docs/assets/architecture.png)
+
+*Interactive/exportable version: [`docs/assets/architecture.html`](docs/assets/architecture.html).*
+
 ## Problem
 
 Patients ask free-text health questions; we want a model that responds in a concise,
