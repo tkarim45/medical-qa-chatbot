@@ -183,67 +183,98 @@
 <body>
   <div class="container" id="report-container">
     <div class="header"><div class="header-row"><div class="pulse-dot"></div>
-      <h1>Medical QA Chatbot — Architecture</h1>
+      <h1>Medical Q&amp;A Chatbot — Architecture</h1>
       <div class="toolbar"><div class="toolbar-actions"><button onclick="copyAsImage(this)">📋 Copy</button><button onclick="downloadPNG(this)">🖼️ PNG</button><button onclick="downloadPDF(this)">📄 PDF</button></div><button class="toolbar-toggle" onclick="this.parentElement.classList.toggle('expanded')">⋯</button></div>
-    </div><p class="subtitle">A QLoRA fine-tune of Mistral-7B-Instruct into a doctor-style medical Q&amp;A assistant — 4-bit NF4 + PEFT/LoRA + TRL SFTTrainer, served with safety disclaimers.</p></div>
-    <div class="diagram-container"><svg viewBox="0 0 1280 600">
+    </div><p class="subtitle">QLoRA fine-tune of Mistral-7B-Instruct into a doctor-style Q&amp;A assistant, served behind FastAPI with a Streamlit chat UI. Educational demo only, not medical advice.</p></div>
+    <div class="diagram-container"><svg viewBox="0 0 1370 755">
 <defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto"><polygon points="0 0, 10 3.5, 0 7" fill="#64748b"/></marker><marker id="loop" markerWidth="11" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0, 11 4, 0 8" fill="#22d3ee"/></marker><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1e293b" stroke-width="0.5"/></pattern></defs>
-<rect width="1280" height="600" fill="url(#grid)"/>
-<rect x="24" y="150" width="830" height="300" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="38" y="168" fill="#34d399" font-size="10" font-weight="600">① FINE-TUNE  ·  QLoRA on Mistral-7B</text>
-<rect x="880" y="150" width="376" height="300" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
-<text x="894" y="168" fill="#22d3ee" font-size="10" font-weight="600">② SERVE  ·  chat + safety</text>
-<line x1="215" y1="259" x2="250" y2="259" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="335" y1="157" x2="335" y2="228" stroke="#fbbf24" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<text x="335" y="194" fill="#94a3b8" font-size="8.5" text-anchor="middle">load 4-bit</text>
-<line x1="420" y1="259" x2="455" y2="259" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="625" y1="259" x2="660" y2="259" stroke="#a78bfa" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<line x1="745" y1="228" x2="745" y2="157" stroke="#34d399" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<path d="M 830 126 C 870 126, 870 228, 910 228" fill="none" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowhead)"/>
-<rect x="45" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="45" y="228" width="170" height="62" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
-<text x="130" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Medical Q&amp;A</text>
-<text x="130" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">329 pairs</text>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="95" width="170" height="62" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
-<text x="335" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Mistral-7B</text>
-<text x="335" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">4-bit NF4</text>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="250" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="335" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">QLoRA SFT</text>
-<text x="335" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">PEFT + TRL</text>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="455" y="228" width="170" height="62" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
-<text x="540" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">LoRA Adapter</text>
-<text x="540" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">trained</text>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="228" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="745" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Merge</text>
-<text x="745" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">adapter → base</text>
-<rect x="660" y="95" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="660" y="95" width="170" height="62" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
-<text x="745" y="115" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">FastAPI /chat</text>
-<text x="745" y="131" fill="#94a3b8" font-size="9" text-anchor="middle">inference</text>
-<rect x="867" y="228" width="170" height="62" rx="7" fill="#0f172a"/>
-<rect x="867" y="228" width="170" height="62" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
-<text x="952" y="248" fill="#fff" font-size="11" font-weight="600" text-anchor="middle">Streamlit UI</text>
-<text x="952" y="264" fill="#94a3b8" font-size="9" text-anchor="middle">safety disclaimers</text>
-<text x="40" y="572" fill="#fff" font-size="10" font-weight="600">Legend</text>
-<rect x="106" y="563" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
-<text x="126" y="572" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
-<rect x="223" y="563" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
-<text x="243" y="572" fill="#94a3b8" font-size="8.5">Backend</text>
-<rect x="312" y="563" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
-<text x="332" y="572" fill="#94a3b8" font-size="8.5">Data/Index</text>
-<rect x="422" y="563" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
-<text x="442" y="572" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
-<rect x="539" y="563" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
-<text x="559" y="572" fill="#94a3b8" font-size="8.5">Safety/Gate</text>
-<rect x="656" y="563" width="15" height="10" rx="2" fill="rgba(251, 146, 60, 0.3)" stroke="#fb923c" stroke-width="1"/>
-<text x="676" y="572" fill="#94a3b8" font-size="8.5">Pipeline</text>
+<rect width="1370" height="755" fill="url(#grid)"/>
+<rect x="79" y="59" width="1203" height="158" rx="12" fill="rgba(167,139,250,0.04)" stroke="#a78bfa" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="93" y="78" fill="#a78bfa" font-size="10" font-weight="600">① DATA + THE QLoRA SETUP</text>
+<rect x="410" y="299" width="874" height="158" rx="12" fill="rgba(52,211,153,0.04)" stroke="#34d399" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="424" y="318" fill="#34d399" font-size="10" font-weight="600">② TRAIN ON ONE GPU</text>
+<rect x="408" y="529" width="863" height="158" rx="12" fill="rgba(34,211,238,0.04)" stroke="#22d3ee" stroke-width="1" stroke-dasharray="8,4"/>
+<text x="422" y="548" fill="#22d3ee" font-size="10" font-weight="600">③ SERVE</text>
+<line x1="275" y1="150" x2="445" y2="150" stroke="#94a3b8" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="360" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">329 pairs</text>
+<line x1="595" y1="150" x2="768" y2="150" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="682" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">formatted</text>
+<line x1="932" y1="150" x2="1084" y2="150" stroke="#fb7185" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1008" y="143" fill="#cbd5e1" font-size="8.5" text-anchor="middle">freeze + attach</text>
+<line x1="1170" y1="191" x2="1170" y2="349" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1224" y="273" fill="#cbd5e1" font-size="8.5" text-anchor="middle">train only these</text>
+<line x1="1081" y1="390" x2="925" y2="390" stroke="#a78bfa" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1003" y="383" fill="#cbd5e1" font-size="8.5" text-anchor="middle">saves</text>
+<line x1="775" y1="390" x2="604" y2="390" stroke="#34d399" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="689" y="383" fill="#cbd5e1" font-size="8.5" text-anchor="middle">optional</text>
+<line x1="520" y1="424" x2="520" y2="579" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="543" y="504" fill="#cbd5e1" font-size="8.5" text-anchor="middle">load</text>
+<line x1="606" y1="620" x2="775" y2="620" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="691" y="613" fill="#cbd5e1" font-size="8.5" text-anchor="middle">generate()</text>
+<line x1="925" y1="620" x2="1095" y2="620" stroke="#22d3ee" stroke-width="1.6" marker-end="url(#arrowhead)"/>
+<text x="1010" y="613" fill="#cbd5e1" font-size="8.5" text-anchor="middle">POST /chat</text>
+<rect x="105" y="109" width="170" height="82" rx="7" fill="#0f172a"/>
+<rect x="105" y="109" width="170" height="82" rx="7" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1.5"/>
+<text x="190" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">medical_dataset.json</text>
+<text x="190" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">329 doctor/patient pairs</text>
+<text x="190" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">300 train / 29 val</text>
+<rect x="445" y="109" width="150" height="82" rx="7" fill="#0f172a"/>
+<rect x="445" y="109" width="150" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="520" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">src/data.py</text>
+<text x="520" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">[INST] chat template</text>
+<text x="520" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">load + split</text>
+<rect x="768" y="109" width="163" height="82" rx="7" fill="#0f172a"/>
+<rect x="768" y="109" width="163" height="82" rx="7" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1.5"/>
+<text x="850" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Mistral-7B-Instruct</text>
+<text x="850" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">4-bit NF4 · double quant</text>
+<text x="850" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">bfloat16 compute</text>
+<rect x="1084" y="109" width="172" height="82" rx="7" fill="#0f172a"/>
+<rect x="1084" y="109" width="172" height="82" rx="7" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1.5"/>
+<text x="1170" y="131" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">LoRA adapter</text>
+<text x="1170" y="149" fill="#94a3b8" font-size="9.0" text-anchor="middle">r=64 · alpha=16 · drop 0.1</text>
+<text x="1170" y="164" fill="#94a3b8" font-size="9.0" text-anchor="middle">attn + MLP projections</text>
+<rect x="436" y="356" width="167" height="67" rx="7" fill="#0f172a"/>
+<rect x="436" y="356" width="167" height="67" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="520" y="378" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">src/merge.py</text>
+<text x="520" y="396" fill="#94a3b8" font-size="9.0" text-anchor="middle">optional standalone merge</text>
+<rect x="775" y="356" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="775" y="356" width="150" height="67" rx="7" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1.5"/>
+<text x="850" y="378" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">adapters/</text>
+<text x="850" y="396" fill="#94a3b8" font-size="9.0" text-anchor="middle">LoRA weights only</text>
+<rect x="1081" y="349" width="178" height="82" rx="7" fill="#0f172a"/>
+<rect x="1081" y="349" width="178" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="1170" y="371" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">TRL SFTTrainer</text>
+<text x="1170" y="389" fill="#94a3b8" font-size="9.0" text-anchor="middle">~16 GB VRAM</text>
+<text x="1170" y="404" fill="#94a3b8" font-size="9.0" text-anchor="middle">base frozen, adapter trains</text>
+<rect x="434" y="579" width="172" height="82" rx="7" fill="#0f172a"/>
+<rect x="434" y="579" width="172" height="82" rx="7" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1.5"/>
+<text x="520" y="601" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">src/inference.py</text>
+<text x="520" y="619" fill="#94a3b8" font-size="9.0" text-anchor="middle">merged | base+adapter</text>
+<text x="520" y="634" fill="#94a3b8" font-size="9.0" text-anchor="middle">disclaimer on every answer</text>
+<rect x="775" y="586" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="775" y="586" width="150" height="67" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="850" y="608" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">FastAPI /chat</text>
+<text x="850" y="626" fill="#94a3b8" font-size="9.0" text-anchor="middle">loads the model once</text>
+<rect x="1095" y="586" width="150" height="67" rx="7" fill="#0f172a"/>
+<rect x="1095" y="586" width="150" height="67" rx="7" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1.5"/>
+<text x="1170" y="608" fill="#fff" font-size="11.5" font-weight="600" text-anchor="middle">Streamlit chat</text>
+<text x="1170" y="626" fill="#94a3b8" font-size="9.0" text-anchor="middle">demo UI</text>
+<text x="40" y="727" fill="#fff" font-size="10" font-weight="600">Legend</text>
+<rect x="106" y="718" width="15" height="10" rx="2" fill="rgba(8, 51, 68, 0.4)" stroke="#22d3ee" stroke-width="1"/>
+<text x="126" y="727" fill="#94a3b8" font-size="8.5">Frontend/UI</text>
+<rect x="210.1" y="718" width="15" height="10" rx="2" fill="rgba(6, 78, 59, 0.4)" stroke="#34d399" stroke-width="1"/>
+<text x="230.1" y="727" fill="#94a3b8" font-size="8.5">Backend</text>
+<rect x="293.79999999999995" y="718" width="15" height="10" rx="2" fill="rgba(76, 29, 149, 0.4)" stroke="#a78bfa" stroke-width="1"/>
+<text x="313.79999999999995" y="727" fill="#94a3b8" font-size="8.5">Data/Index</text>
+<rect x="392.79999999999995" y="718" width="15" height="10" rx="2" fill="rgba(120, 53, 15, 0.3)" stroke="#fbbf24" stroke-width="1"/>
+<text x="412.79999999999995" y="727" fill="#94a3b8" font-size="8.5">Model/Cloud</text>
+<rect x="496.9" y="718" width="15" height="10" rx="2" fill="rgba(136, 19, 55, 0.4)" stroke="#fb7185" stroke-width="1"/>
+<text x="516.9" y="727" fill="#94a3b8" font-size="8.5">Eval/Gate</text>
+<rect x="590.8" y="718" width="15" height="10" rx="2" fill="rgba(30, 41, 59, 0.5)" stroke="#94a3b8" stroke-width="1"/>
+<text x="610.8" y="727" fill="#94a3b8" font-size="8.5">External</text>
 </svg></div>
-    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Fine-tune</h3></div><ul><li>• Mistral-7B-Instruct loaded in 4-bit NF4</li><li>• QLoRA via PEFT + TRL SFTTrainer</li><li>• demo-scale: 329 medical Q&amp;A pairs</li></ul></div><div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>Adapter</h3></div><ul><li>• trained LoRA adapter</li><li>• merged back into the base model</li><li>• originated as a LUMS LLM-course lab</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Serve</h3></div><ul><li>• FastAPI /chat inference endpoint</li><li>• Streamlit chat UI</li><li>• safety disclaimers wired through every layer</li></ul></div></div>
-    <p class="footer">medical-qa-chatbot · Mistral-7B · QLoRA/PEFT · TRL · bitsandbytes · FastAPI · Streamlit</p>
+    <div class="cards"><div class="card"><div class="card-header"><div class="card-dot violet"></div><h3>The QLoRA pattern</h3></div><ul><li>• the base model loads in 4-bit with bitsandbytes (nf4 quant type, double quantization, bfloat16 compute)</li><li>• LoRA adapters (r=64, alpha=16, dropout=0.1) attach to the attention and MLP projections</li><li>• the frozen 4-bit base plus small trainable matrices is what lets a 7B model fine-tune on a single ~16 GB GPU</li><li>• TRL's SFTTrainer wraps each record in Mistral's &lt;s&gt;[INST] ... [/INST] Doctor: ...&lt;/s&gt; chat template</li></ul></div><div class="card"><div class="card-header"><div class="card-dot emerald"></div><h3>Train, then optionally collapse</h3></div><ul><li>• training writes only the LoRA weights to adapters/mistral-medical-qa/</li><li>• src/merge.py can fold the adapter back into a standalone model if you would rather ship one artifact</li><li>• inference loads either shape: the merged model, or base + adapter in 4-bit</li><li>• all hyperparameters live in config.yaml, and the gated base model is read from HF_TOKEN, never hardcoded</li></ul></div><div class="card"><div class="card-header"><div class="card-dot cyan"></div><h3>Honest about what it is</h3></div><ul><li>• 329 examples is a tiny, teaching-scale dataset, so expect the adapter to nudge tone and register more than to add reliable medical knowledge</li><li>• the last 29 records are held out, giving a 300 / 29 split</li><li>• every generated answer is suffixed with the safety disclaimer at inference time, not left to the prompt</li><li>• educational and demo use only: not medical advice, and not a substitute for a licensed clinician</li></ul></div></div>
+    <p class="footer">medical-qa-chatbot · Mistral-7B-Instruct · QLoRA (bitsandbytes + PEFT) · TRL SFTTrainer · FastAPI · Streamlit</p>
   </div>
 <script>
     async function copyAsImage(btn) {
